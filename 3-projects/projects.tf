@@ -28,6 +28,21 @@ locals {
         wiki-server = ["firebaseauth.users.createSession"]
       }
     }
+
+    # GlitchStruggle: daily struggle bingo — static Firebase Hosting site, no backend
+    # (CI uploads files with the Firebase CLI; Terraform owns the site and custom domain)
+    struggle = {
+      repo_id        = "1475764439"
+      public_ingress = false # no Cloud Run
+      apis = [
+        "firebase.googleapis.com",
+        "firebasehosting.googleapis.com",
+      ]
+      roles = [
+        "roles/firebase.viewer",
+        "roles/firebasehosting.admin",
+      ]
+    }
   }
 
   # Pre-LZ projects: budget + metrics scope only, not managed as project resources (ADR 040)
